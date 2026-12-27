@@ -313,6 +313,120 @@ section{scroll-margin-top:80px}
 @media(min-width:768px){.contact-phone{font-size:30px}}
 .contact-meta{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .contact-meta span{border:1px solid var(--border);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--dim)}
+/* ── 방문예약 (reserve) ───────────────── */
+.reserve-grid{display:grid;gap:24px;align-items:start}
+@media(min-width:1024px){.reserve-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px}}
+.rs-form{position:relative;overflow:hidden;border:1px solid rgba(200,162,94,.55);background:linear-gradient(180deg,#0d1a3f 0%,#091231 100%);padding:28px 20px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media(min-width:768px){.rs-form{padding:36px 32px 30px}}
+.rs-form::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#c8a25e,#e6c98a 50%,#c8a25e)}
+.bk-block{margin-bottom:20px}
+.bk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.bk-title{display:inline-flex;align-items:center;gap:7px;font-size:15.5px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.bk-title svg{width:18px;height:18px;fill:none;stroke:var(--accent2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.bk-title .opt{color:var(--dim);font-weight:500;font-size:11.5px;margin-left:2px;letter-spacing:0}
+.bk-sub{font-size:12.5px;font-weight:500;color:var(--dim);white-space:nowrap}
+.bk-month{display:inline-flex;align-items:center;gap:6px}
+.bk-month-btn{width:40px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-size:20px;line-height:1;font-weight:600;cursor:pointer;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.bk-month-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent2)}
+.bk-month-btn:disabled{opacity:.35;cursor:not-allowed}
+.bk-month-label{display:inline-flex;align-items:center;gap:6px;min-width:106px;justify-content:center;font-size:14.5px;font-weight:700;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.bk-month-label svg{width:15px;height:15px;fill:none;stroke:var(--accent2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bk-date-strip{display:flex;gap:5px;overflow-x:auto;padding:2px 1px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.bk-date-chip{flex:0 0 calc((100% - 30px)/7);min-width:36px;min-height:64px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.bk-date-chip .dc-dow{font-size:11px;font-weight:600;line-height:1.15;color:var(--dim);letter-spacing:.01em}
+.bk-date-chip .dc-day{font-size:16.5px;font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bk-date-chip .dc-day.is-word{font-size:13px;letter-spacing:0}
+.bk-date-chip .dc-dow.is-sat{color:#8fb8ee}
+.bk-date-chip .dc-dow.is-sun{color:#f19a8c}
+.bk-date-chip:hover:not(:disabled):not(.is-selected){border-color:var(--accent);color:var(--accent2)}
+.bk-date-chip:hover:not(:disabled):not(.is-selected) .dc-dow{color:var(--accent2)}
+.bk-date-chip.is-selected{background:linear-gradient(135deg,#e6c98a,#c8a25e);border-color:var(--accent2);color:var(--onaccent);box-shadow:0 8px 20px -10px rgba(200,162,94,.65)}
+.bk-date-chip.is-selected .dc-dow,.bk-date-chip.is-selected .dc-day{color:var(--onaccent)}
+.bk-date-chip:disabled{background:rgba(17,29,66,.45);border-color:rgba(34,48,92,.5);color:#5d6788;cursor:not-allowed;box-shadow:none}
+.bk-date-chip:disabled .dc-dow,.bk-date-chip:disabled .dc-day{color:#5d6788}
+.bk-note{margin-top:4px;font-size:12.5px;line-height:1.6;font-weight:600;color:var(--accent2)}
+.bk-note[hidden],.bk-hint[hidden]{display:none}
+.bk-hint{margin-top:8px;font-size:12px;line-height:1.55;color:var(--dim)}
+.bk-time-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bk-time-slot{min-height:46px;padding:0 4px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.bk-time-slot:hover:not(:disabled):not(.is-selected){border-color:var(--accent);color:var(--accent2)}
+.bk-time-slot.is-selected{background:linear-gradient(135deg,#e6c98a,#c8a25e);border-color:var(--accent2);color:var(--onaccent);box-shadow:0 6px 16px -8px rgba(200,162,94,.6)}
+.bk-time-slot:disabled{background:rgba(17,29,66,.45);border-color:rgba(34,48,92,.5);color:#5d6788;cursor:not-allowed;text-decoration:line-through;text-decoration-thickness:1px}
+.bk-type-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bk-type-chip{min-height:44px;padding:0 15px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:border-color .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.bk-type-chip:hover:not(.is-selected){border-color:var(--accent);color:var(--accent2)}
+.bk-type-chip.is-selected{background:linear-gradient(135deg,#e6c98a,#c8a25e);border-color:var(--accent2);color:var(--onaccent);box-shadow:0 6px 16px -8px rgba(200,162,94,.55)}
+.bk-date-chip:focus-visible,.bk-time-slot:focus-visible,.bk-type-chip:focus-visible,.bk-month-btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.sr-only-select{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;opacity:0;pointer-events:none}
+.rs-form .field{margin-bottom:14px}
+.rs-form .field label{display:block;font-size:13px;font-weight:700;color:var(--text);margin-bottom:7px;letter-spacing:.01em}
+.rs-form .field label .req{color:#e9987a;margin-left:3px}
+.rs-form .field label .opt{color:var(--dim);font-weight:500;font-size:11.5px;margin-left:6px;letter-spacing:0}
+.rs-form .field input,.rs-form .field select,.rs-form .field textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;color:#fff;background:#0a1433;transition:border-color .2s ease,box-shadow .2s ease;-webkit-appearance:none;appearance:none}
+.rs-form .field input::placeholder,.rs-form .field textarea::placeholder{color:#6f7a99;opacity:1}
+.rs-form .field textarea{height:96px;padding:12px 14px;resize:vertical;line-height:1.6}
+.rs-form .field .select-wrap{position:relative;display:block}
+.rs-form .field .select-wrap::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:1.6px solid var(--dim);border-bottom:1.6px solid var(--dim);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.rs-form .field select{padding-right:38px}
+.rs-form .field select option{background:#0b1533;color:#eef0f6}
+.rs-form .field input:focus,.rs-form .field select:focus,.rs-form .field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,162,94,.22);background:#0c183b}
+.rs-form .field.err input,.rs-form .field.err select,.rs-form .field.err textarea{border-color:#e07a5f;box-shadow:0 0 0 3px rgba(224,122,95,.16)}
+.rs-form .field .msg{display:none;margin-top:6px;font-size:12px;color:#f2a58f;font-weight:600}
+.rs-form .field.err .msg{display:block}
+.rs-form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:639px){.rs-form .two{grid-template-columns:1fr;gap:0}}
+.rs-form .agree{display:flex;align-items:flex-start;gap:10px;margin-top:6px;padding:13px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(17,29,66,.6)}
+.rs-form .agree input[type=checkbox]{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#c8a25e;cursor:pointer}
+.rs-form .agree label{font-size:13px;line-height:1.6;color:var(--text);font-weight:500;cursor:pointer}
+.rs-form .agree label b{color:var(--accent2);font-weight:700}
+.rs-form .agree button{display:inline;min-height:0;background:none;border:0;padding:0;margin-left:4px;font-size:12.5px;font-weight:700;color:var(--accent2);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rs-form .agree.err{border-color:#e07a5f;background:rgba(224,122,95,.08)}
+.rs-submit{width:100%;height:58px;margin-top:16px;border:1px solid rgba(255,236,190,.55);border-radius:12px;background:linear-gradient(135deg,#e6c98a 0%,#c8a25e 55%,#a07f42 100%);color:var(--onaccent);font-size:16.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;box-shadow:0 16px 34px -16px rgba(200,162,94,.65),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s ease,filter .2s ease}
+.rs-submit:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.rs-submit:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.rs-submit[disabled]{opacity:.6;cursor:default;transform:none;filter:none}
+.rs-status{display:none;margin-top:10px;padding:11px 13px;border-radius:10px;font-size:12.5px;line-height:1.65;font-weight:600}
+.rs-status.err{display:block;border:1px solid rgba(224,122,95,.45);background:rgba(224,122,95,.1);color:#f6b4a2}
+.rs-note{margin-top:12px;font-size:12px;line-height:1.7;color:var(--dim)}
+.rs-note a{color:var(--accent2);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.rs-side{border:1px solid rgba(200,162,94,.7);background:linear-gradient(160deg,#12305f 0%,#0a1838 60%,#04091c 100%);padding:28px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+@media(min-width:768px){.rs-side{padding:34px 30px}}
+.rs-side .en{font-family:"Cormorant Garamond",Georgia,serif;font-size:13px;letter-spacing:.4em;color:var(--accent)}
+.rs-side h3{font-family:"Noto Serif KR",serif;margin-top:10px;font-size:23px;font-weight:700;line-height:1.4;color:#fff}
+.rs-side .tel{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--accent2);min-height:44px}
+.rs-info{margin:18px 0 0;border-top:1px solid rgba(255,255,255,.14)}
+.rs-info>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.65}
+.rs-info dt{font-weight:700;color:var(--accent2);font-size:13px;letter-spacing:.02em}
+.rs-info dd{margin:0;color:rgba(255,255,255,.86)}
+.rs-info .nw,.rs-modal .nw{white-space:nowrap}
+.rs-side .pill{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;border-radius:999px;background:linear-gradient(135deg,#d9b878,#b38c4c);color:var(--onaccent);padding:15px 20px;font-size:15.5px;font-weight:800;min-height:52px}
+.rs-side .pill:hover{filter:brightness(1.05)}
+.rs-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.rs-modal.open{display:flex}
+.rs-modal .bd{position:absolute;inset:0;background:rgba(2,5,16,.78);backdrop-filter:blur(4px)}
+.rs-modal .box{position:relative;width:100%;max-width:540px;max-height:86vh;overflow:auto;border:1px solid rgba(200,162,94,.65);border-radius:14px;background:linear-gradient(180deg,#0f1e47,#081029);padding:26px 20px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+@media(min-width:768px){.rs-modal .box{padding:32px 30px}}
+.rs-modal .box h3{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:700;color:#fff;letter-spacing:-.01em;padding-right:36px}
+.rs-modal .box .x{position:absolute;right:12px;top:12px;width:40px;height:40px;min-height:40px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:16px;line-height:1}
+.rs-modal .body{margin-top:14px;font-size:13.5px;line-height:1.8;color:var(--dim)}
+.rs-modal .body h4{margin:14px 0 4px;font-size:13px;color:var(--accent2);font-weight:700}
+.done-mark{width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;background:rgba(200,162,94,.14);border:1px solid rgba(200,162,94,.6)}
+.done-mark svg{width:26px;height:26px;stroke:var(--accent2);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.done-sum{margin-top:16px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.done-sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:13px;border-top:1px solid var(--border)}
+.done-sum div:first-child{border-top:0}
+.done-sum dt{color:var(--dim);font-weight:600;flex:0 0 auto}
+.done-sum dd{margin:0;font-weight:700;color:#fff;text-align:right}
+.done-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.done-actions a{min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:14px;font-weight:800}
+.done-actions .tel{background:linear-gradient(135deg,#d9b878,#b38c4c);color:var(--onaccent)}
+.done-actions .sms{border:1px solid var(--accent);color:var(--accent2)}
+.rs-modal .fine{margin-top:14px;font-size:12px;line-height:1.7;color:var(--dim)}
+.rs-modal .fine>span{display:block}
+.rs-modal .fine .fine-mh{font-size:13.5px;font-weight:700;line-height:1.55;color:var(--text)}
+.rs-modal .fine .fine-mh b{color:var(--accent2);margin-right:3px}
+.side-cta--gold{margin-bottom:10px;border-color:transparent;background:linear-gradient(135deg,#e6c98a,#c8a25e);color:var(--onaccent);font-weight:700}
+.side-cta--gold:hover{border-color:transparent;color:var(--onaccent);filter:brightness(1.05)}
 /* footer */
 footer{border-top:1px solid var(--border);padding:56px 20px 160px}
 @media(min-width:768px){footer{padding-left:56px;padding-right:56px}}
@@ -330,11 +444,13 @@ footer .biz .wide{grid-column:1 / -1}
 footer .biz-copy{margin-top:14px;font-size:12px;color:var(--dim)}
 /* bottom bar */
 .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1px solid rgba(200,162,94,.6);background:rgba(4,9,28,.97);backdrop-filter:blur(8px);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.bottombar nav{display:grid;grid-template-columns:repeat(3,1fr)}
-.bottombar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 8px;font-size:15px;font-weight:700;color:#fff;min-height:56px}
+.bottombar nav{display:grid;grid-template-columns:repeat(4,1fr)}
+.bottombar a{display:flex;align-items:center;justify-content:center;gap:7px;padding:16px 4px;font-size:14.5px;font-weight:700;color:#fff;min-height:56px;white-space:nowrap}
 .bottombar a+a{border-left:1px solid rgba(255,255,255,.1)}
 .bottombar a:hover{background:rgba(255,255,255,.05)}
 .bottombar .ic{color:var(--accent2);display:flex}
+.bottombar a.bb-reserve{background:rgba(200,162,94,.14);color:var(--accent2)}
+@media(max-width:420px){.bottombar a{gap:5px;font-size:13.5px}.bottombar .ic svg{width:18px;height:18px}}
 @media(min-width:640px){.bottombar a{font-size:16px}}
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:60;background:#020510;display:flex;flex-direction:column}
@@ -367,9 +483,10 @@ footer .biz-copy{margin-top:14px;font-size:12px;color:var(--dim)}
     <div class="nav-group"><p>평면정보 <span aria-hidden="true" style="color:var(--dim)">›</span></p>
       <a href="#units">평면안내</a></div>
     <div class="nav-group"><p>분양정보 <span aria-hidden="true" style="color:var(--dim)">›</span></p>
-      <a href="#keypoint">계약 조건 · Key Point</a></div>
+      <a href="#keypoint">계약 조건 · Key Point</a><a href="#reserve">방문예약 신청</a></div>
   </nav>
   <div class="side-foot">
+    <a href="#reserve" class="side-cta side-cta--gold">방문예약 신청 <span aria-hidden="true">›</span></a>
     <a href="tel:1668-2927" class="side-cta">전화 상담하기 <span aria-hidden="true">›</span></a>
     <a href="tel:1668-2927" class="side-phone" aria-label="상담 대표번호 1668-2927 전화하기">
       <small>상담 대표번호</small>
@@ -393,8 +510,8 @@ footer .biz-copy{margin-top:14px;font-size:12px;color:var(--dim)}
     <a href="#summary">사업개요</a><a href="#location">입지환경</a>
     <a href="#premium">프리미엄</a><a href="#community">커뮤니티</a>
     <a href="#gallery">갤러리</a><a href="#units">평면안내</a>
-    <a href="#keypoint">계약 조건 · Key Point</a>
-    <a href="tel:1668-2927" class="gold">전화 상담 1668-2927</a>
+    <a href="#keypoint">계약 조건 · Key Point</a><a href="#reserve">방문예약 신청</a>
+    <a href="tel:1668-2927" class="gold" style="grid-column:1/-1">전화 상담 1668-2927</a>
   </nav>
 </header>
 
@@ -740,6 +857,125 @@ footer .biz-copy{margin-top:14px;font-size:12px;color:var(--dim)}
   <div class="gallery" id="galleryGrid"></div>
 </section>
 
+<!-- 방문예약 · 상담신청 -->
+<section id="reserve" class="sec dark">
+  <div class="sec-head reveal">
+    <p class="en">VISIT RESERVATION</p>
+    <h2>방문예약 · 상담신청</h2>
+    <p class="desc">견본주택에서 84A · 84C · 84F · 113A · 121 유니트를 실물로 확인하실 수 있습니다. 원하시는 방문 날짜와 시간을 고르고 아래에 남겨 주시면 담당자가 순서대로 연락드립니다.</p>
+    <div class="rule"></div>
+  </div>
+  <div class="reserve-grid">
+    <form class="rs-form reveal" id="reserveForm" novalidate>
+      <!-- 방문 날짜 -->
+      <div class="bk-block">
+        <div class="bk-head">
+          <span class="bk-title" id="dateTitle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8.5 14.8l2.2 2.2 4.6-4.6"/></svg>
+            방문 날짜
+          </span>
+          <div class="bk-month" role="group" aria-label="방문 날짜 월 이동">
+            <button class="bk-month-btn" type="button" id="datePrev" aria-label="이전 달">&#8249;</button>
+            <span class="bk-month-label" id="dateMonthLabel" aria-live="polite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+              <span id="dateMonthText">2026년 12월</span>
+            </span>
+            <button class="bk-month-btn" type="button" id="dateNext" aria-label="다음 달">&#8250;</button>
+          </div>
+        </div>
+        <div class="bk-date-strip" id="dateStrip" role="group" aria-labelledby="dateTitle"></div>
+        <p class="bk-note" id="dateClosedNote" hidden>오늘 방문 접수는 마감되어 내일부터 고를 수 있습니다.</p>
+      </div>
+
+      <!-- 방문 시간 -->
+      <div class="bk-block">
+        <div class="bk-head">
+          <span class="bk-title" id="timeTitle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            방문 시간
+          </span>
+          <span class="bk-sub">10:00 – 17:30 · 30분 간격</span>
+        </div>
+        <div class="bk-time-grid" id="timeGrid" role="group" aria-labelledby="timeTitle"></div>
+        <p class="bk-hint" id="timeHint" hidden></p>
+      </div>
+
+      <!-- 관심 평형 -->
+      <div class="bk-block">
+        <div class="bk-head">
+          <span class="bk-title" id="typeTitle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+            관심 평형 <span class="opt">선택</span>
+          </span>
+        </div>
+        <div class="bk-type-chips" id="typeChips" role="group" aria-labelledby="typeTitle"></div>
+        <select id="fType" name="type" class="sr-only-select" tabindex="-1" aria-hidden="true">
+          <option value="">선택 안 함</option>
+          <option>84A</option><option>84B</option><option>84C</option><option>84D</option>
+          <option>84E</option><option>84F</option><option>113A</option><option>113B</option>
+          <option>121</option><option>상담 후 결정</option>
+        </select>
+        <input type="hidden" id="fDate" name="date">
+        <input type="hidden" id="fTime" name="time">
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="fName">성함<span class="req">*</span></label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="예) 홍길동">
+          <p class="msg">성함을 입력해 주세요.</p>
+        </div>
+        <div class="field">
+          <label for="fPhone">연락처<span class="req">*</span></label>
+          <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000">
+          <p class="msg">연락 가능한 번호를 정확히 입력해 주세요.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fPlan">거주 · 구매 계획<span class="opt">선택</span></label>
+        <span class="select-wrap"><select id="fPlan" name="plan">
+          <option value="">선택 안 함</option>
+          <option>1주택 갈아타기</option>
+          <option>무주택 실거주</option>
+          <option>투자 · 기타 상담</option>
+        </select></span>
+      </div>
+      <div class="field">
+        <label for="fMemo">문의 사항</label>
+        <textarea id="fMemo" name="memo" placeholder="궁금하신 점을 남겨 주세요. (선택)"></textarea>
+      </div>
+
+      <div class="agree" id="agreeBox">
+        <input type="checkbox" id="fAgree" name="agree">
+        <label for="fAgree"><b>[필수]</b> 개인정보 수집·이용 동의
+          <button type="button" data-rs-modal="privacy">[내용 보기]</button>
+        </label>
+      </div>
+
+      <button class="rs-submit" type="submit">방문예약 신청하기</button>
+      <p class="rs-status" id="formStatus" role="status" aria-live="polite"></p>
+      <p class="rs-note">※ 신청 후 담당자가 순서대로 연락드립니다. 급하신 경우 <a href="tel:1668-2927">1668-2927</a>로 전화 주시면 바로 안내드립니다.</p>
+    </form>
+
+    <aside class="rs-side reveal" aria-label="견본주택 방문 안내">
+      <p class="en">SHOWROOM</p>
+      <h3>견본주택 방문 안내</h3>
+      <a class="tel" href="tel:1668-2927" aria-label="상담 대표번호 1668-2927 전화하기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        1668-2927
+      </a>
+      <dl class="rs-info">
+        <div><dt>견본주택</dt><dd>부천시 원미구 길주로 1 <span class="nw">(상동 529-2)</span><br />영상문화단지(야인 공영주차장 내)<br />7호선 삼산체육관역 5번 출구에서 200m</dd></div>
+        <div><dt>운영 시간</dt><dd>매일 10:00 ~ 17:30 · 사전 방문예약제</dd></div>
+        <div><dt>관람 유니트</dt><dd>84A · 84C · 84F · 113A · 121</dd></div>
+        <div><dt>단지 현장</dt><dd>부천시 원미구 상동 540-1 (7호선 상동역 1번 출구 앞)</dd></div>
+        <div><dt>입주 예정</dt><dd>2032년 3월 예정</dd></div>
+      </dl>
+      <a class="pill" href="tel:1668-2927">전화 상담하기 <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</section>
+
 <!-- 전화 상담 -->
 <section id="contact" class="sec alt">
   <div class="sec-head reveal">
@@ -790,6 +1026,9 @@ footer .biz-copy{margin-top:14px;font-size:12px;color:var(--dim)}
 <!-- 하단 고정 상담 바 — 분양상담 · 전화상담 · TOP -->
 <div class="bottombar">
   <nav aria-label="하단 상담 메뉴">
+    <a href="#reserve" class="bb-reserve" aria-label="방문예약 신청으로 이동">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m9.5 15.5 2 2 3.5-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      방문예약</a>
     <a href="tel:1668-2927" aria-label="분양상담 대표번호 1668-2927 전화하기">
       <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
       분양상담</a>
@@ -800,6 +1039,48 @@ footer .biz-copy{margin-top:14px;font-size:12px;color:var(--dim)}
       <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       TOP</a>
   </nav>
+</div>
+
+<!-- 개인정보 수집·이용 동의 모달 -->
+<div class="rs-modal" id="privacy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="bd" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <h3 id="privacyTitle">개인정보 수집·이용 동의</h3>
+    <div class="body">
+      <h4>1. 수집 항목</h4>
+      <p>필수: 성함, 연락처 · 선택: 관심 평형, 방문 희망일, 방문 희망 시간대, 문의 사항</p>
+      <h4>2. 수집·이용 목적</h4>
+      <p>상동역 롯데캐슬 시그니처 분양 상담, 방문예약 안내 및 상담 일정 조율</p>
+      <h4>3. 보유 및 이용 기간</h4>
+      <p>수집 목적을 달성한 뒤 지체 없이 파기합니다. 다만 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다.</p>
+      <h4>4. 동의를 거부할 권리</h4>
+      <p>동의는 선택 사항이며, 동의하지 않으셔도 전화(1668-2927)로 상담받으실 수 있습니다. 다만 동의하지 않으면 온라인 방문예약 접수가 제한됩니다.</p>
+      <h4>5. 제3자 제공</h4>
+      <p>수집한 정보는 위 목적 외로 사용하지 않으며, 제3자에게 제공하지 않습니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 접수 완료 모달 -->
+<div class="rs-modal" id="done" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="bd" data-close></div>
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    <div class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+    <h3 id="doneTitle" style="text-align:center;padding-right:0">방문예약 신청이 접수되었습니다</h3>
+    <p class="body" style="text-align:center">담당자가 순서대로 연락드립니다.<br />아래 내용으로 바로 전화·문자 상담도 가능합니다.</p>
+    <dl class="done-sum" id="doneSum"></dl>
+    <div class="done-actions">
+      <a class="tel" href="tel:1668-2927">1668-2927 전화</a>
+      <a class="sms" id="smsLink" href="sms:16682927">문자로 보내기</a>
+    </div>
+    <p class="fine">
+      <span class="fine-mh"><b>※ 견본주택</b> 부천시 원미구 길주로 1 <span class="nw">(상동 529-2)</span>, 영상문화단지(야인 공영주차장 내)</span>
+      <span>매일 10:00~17:30 · 사전 방문예약제 · 7호선 삼산체육관역 5번 출구에서 200m</span>
+      <span>※ 접수된 내용은 담당자에게 바로 전달되며, 확인 후 개별 연락드립니다.</span>
+    </p>
+  </div>
 </div>
 
 <!-- 이미지 확대 -->
@@ -1123,6 +1404,450 @@ lbStage.addEventListener("dblclick",function(e){
 });
 
 })();
+</script>
+
+<script>
+/* ═════════════════════════════════════════════════════════════
+   방문예약 접수 전송 — Google Forms 로 바로 접수됩니다.
+   메인 랜딩페이지(상동역_V2)와 같은 설문·항목 ID를 쓰며, 아래 FORM_ENDPOINT 로
+   방문예약 신청 내용을 POST 하면 응답이 Google Forms 응답 시트에 한 줄씩 쌓입니다.
+
+   · 설문 ID : 1am32E1YtPB9uNIUC7ezqUD62IJxQkDwMgsdeeZG-dvI
+   · 공개 URL : .../e/1FAIpQLSeTklnSx3_daA4IamjpS0_txPIFXsi8tH9EcFb6cOe4O_SHFQ/viewform
+   · 항목 ID는 설문 편집 화면의 entry.숫자. 질문을 새로 만들면 FORM_ENTRIES도 고칠 것.
+   ═════════════════════════════════════════════════════════════ */
+const FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSeTklnSx3_daA4IamjpS0_txPIFXsi8tH9EcFb6cOe4O_SHFQ/formResponse';
+const FORM_TIMEOUT_MS = 15000;   // 전송 대기 시간(ms)
+
+/* Google Forms 항목 ID — 질문 순서와 1:1로 맞춰 둡니다. */
+const FORM_ENTRIES = {
+  name:  'entry.1346740947',   // 0. 성함 (필수)
+  phone: 'entry.932364795',    // 1. 연락처 (필수)
+  type:  'entry.1875077521',   // 2. 관심평형
+  plan:  'entry.51130074',     // 3. 거주 · 구매 계획 (드롭다운, 선택)
+  date:  'entry.1210421854',   // 4. 방문희망일
+  time:  'entry.1096718972',   // 5. 방문희망시간
+  memo:  'entry.401582641'     // 6. 문의사항
+};
+
+/* ── 유입 경로(광고 매체·소재) 자동 기록 ─────────────────────
+   광고 링크의 utm_source · utm_medium · utm_campaign · utm_content 를 읽어
+   sessionStorage(키 sd_utm)에 저장해 두었다가, 방문예약 문의사항(memo) 끝에
+   [유입: source / medium / campaign / content] 로 덧붙여 전송합니다.
+   · URL 에 utm 이 없어도 이미 저장된 값이 있으면 유지 (앵커 이동·새로고침 대비)
+   · sessionStorage 가 빈 새 탭을 위해 localStorage 에도 같은 키로 7일간 보관
+   · utm 없이 외부 사이트에서 들어오면 호스트명만 ref 로 보조 저장
+   · 고객 화면의 문의사항 입력값(textarea) 자체는 건드리지 않습니다. */
+const UTM_STORE_KEY = 'sd_utm';
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+const UTM_LS_TTL = 7 * 24 * 60 * 60 * 1000;   // localStorage 보관 7일
+const SITE_HOSTS = ['vip.bunyanghomeflix.kr', 'sangdong.bunyanghomeflix.kr', location.hostname];
+
+function readUtmFromUrl(){
+  const sp = new URLSearchParams(location.search);
+  const out = {};
+  UTM_KEYS.forEach(k => {
+    const v = (sp.get(k) || '').trim();
+    if (v) out[k.slice(4)] = v;
+  });
+  return out;
+}
+function loadUtm(){
+  try {
+    const s = sessionStorage.getItem(UTM_STORE_KEY);
+    if (s) return JSON.parse(s) || {};
+  } catch (e) {}
+  try {
+    const l = localStorage.getItem(UTM_STORE_KEY);
+    if (l) {
+      const o = JSON.parse(l) || {};
+      if (o._t && (Date.now() - o._t) > UTM_LS_TTL) return {};
+      delete o._t;
+      return o;
+    }
+  } catch (e) {}
+  return {};
+}
+function saveUtm(){
+  const saved = loadUtm();
+  const utm = readUtmFromUrl();
+  if (Object.keys(utm).length) {
+    try { sessionStorage.setItem(UTM_STORE_KEY, JSON.stringify(utm)); } catch (e) {}
+    try { localStorage.setItem(UTM_STORE_KEY, JSON.stringify(Object.assign({_t: Date.now()}, utm))); } catch (e) {}
+    return utm;
+  }
+  if (Object.keys(saved).length) return saved;   // 저장된 유입 정보 유지
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch (e) {}
+  if (host && !SITE_HOSTS.includes(host)) {
+    const ref = {ref: host};
+    try { sessionStorage.setItem(UTM_STORE_KEY, JSON.stringify(ref)); } catch (e) {}
+    try { localStorage.setItem(UTM_STORE_KEY, JSON.stringify({_t: Date.now(), ref: host})); } catch (e) {}
+    return ref;
+  }
+  return {};
+}
+function utmTag(){
+  const info = loadUtm();
+  const parts = [info.source, info.medium, info.campaign, info.content].filter(Boolean);
+  if (parts.length) return '[유입: ' + parts.join(' / ') + ']';
+  if (info.ref) return '[유입: ref:' + info.ref + ']';
+  return '[유입: 직접방문]';
+}
+/* 페이지 로드 시 유입 정보를 기록해 둡니다. */
+saveUtm();
+
+/* ── 접수 전송 ─────────────────────────────────────────────── */
+async function sendReservation(payload){
+  const params = new URLSearchParams();
+  params.append(FORM_ENTRIES.name,  payload.name  || '');
+  params.append(FORM_ENTRIES.phone, payload.phone || '');
+  params.append(FORM_ENTRIES.type,  payload.type  || '미선택');
+  /* 거주 · 구매 계획은 드롭다운(선택지)이라 고른 값만 보냅니다. */
+  if (payload.plan) params.append(FORM_ENTRIES.plan, payload.plan);
+  params.append(FORM_ENTRIES.date,  payload.date  || '미선택');
+  params.append(FORM_ENTRIES.time,  payload.time  || '미선택');
+  /* 문의사항 본문은 그대로 두고, 끝에 유입 경로 태그를 한 줄 덧붙여 보냅니다. */
+  const memoBody = payload.memo || '';
+  const inflowTag = utmTag();
+  params.append(FORM_ENTRIES.memo, memoBody ? memoBody + '\n' + inflowTag : inflowTag);
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), FORM_TIMEOUT_MS);
+  try {
+    /* Google Forms 는 CORS 응답 헤더를 주지 않아 본문·상태코드를 읽을 수 없습니다.
+       그래서 no-cors 로 전송만 하고, 네트워크 오류로 reject 되지 않으면 접수된 것으로 봅니다. */
+    await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: params,
+      signal: ctrl.signal
+    });
+    return true;
+  } catch (err) {
+    console.warn('[방문예약] 접수 전송 실패:', err);
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ── 개인정보 동의 · 접수 완료 모달 ──────────────────────── */
+let rsLastFocus = null;
+function openRsModal(id){
+  const m = document.getElementById(id);
+  if (!m) return;
+  rsLastFocus = document.activeElement;
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const x = m.querySelector('.x');
+  if (x) x.focus();
+}
+function closeRsModal(m){
+  m.classList.remove('open');
+  document.body.style.overflow = '';
+  if (rsLastFocus && rsLastFocus.focus) rsLastFocus.focus();
+}
+document.querySelectorAll('.rs-modal').forEach(m => {
+  m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeRsModal(m)));
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') document.querySelectorAll('.rs-modal.open').forEach(closeRsModal);
+});
+document.querySelectorAll('[data-rs-modal]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    openRsModal(el.getAttribute('data-rs-modal'));
+  });
+});
+
+/* ── 방문예약 날짜·시간·평형 선택 UI ─────────────────────── */
+(function initBookingUI(){
+  const fDate = document.getElementById('fDate');
+  const fTime = document.getElementById('fTime');
+  const fType = document.getElementById('fType');
+  const dateStrip = document.getElementById('dateStrip');
+  const monthText = document.getElementById('dateMonthText');
+  const datePrev = document.getElementById('datePrev');
+  const dateNext = document.getElementById('dateNext');
+  const closedNote = document.getElementById('dateClosedNote');
+  const timeGrid = document.getElementById('timeGrid');
+  const timeHint = document.getElementById('timeHint');
+  const typeChips = document.getElementById('typeChips');
+  if (!fDate || !fTime || !fType || !dateStrip || !timeGrid || !typeChips) return;
+
+  const WEEK = ['일','월','화','수','목','금','토'];
+  const SLOT_START = 10 * 60;       /* 10:00 */
+  const SLOT_END = 17 * 60 + 30;    /* 17:30 — 견본주택 운영시간 */
+  const SLOT_STEP = 30;
+  const TODAY_CUTOFF = 17 * 60;     /* 17:00 이후 오늘 접수 마감 */
+  const SLOTS = [];
+  for (let m = SLOT_START; m <= SLOT_END; m += SLOT_STEP){
+    SLOTS.push({min: m, label: String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0')});
+  }
+
+  /* KST(Asia/Seoul, UTC+9 고정) 기준 현재 날짜·시각 */
+  function kstNow(){
+    const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return {y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), hh: d.getUTCHours(), mm: d.getUTCMinutes()};
+  }
+  function pad2(n){ return String(n).padStart(2, '0'); }
+  function dateKey(y, m, d){ return y + '-' + pad2(m) + '-' + pad2(d); }
+  function dowOf(y, m, d){ return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+  function daysInMonth(y, m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function addDays(base, n){
+    const dt = new Date(Date.UTC(base.y, base.m - 1, base.d + n));
+    return {y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate()};
+  }
+  function formatDateLabel(key){
+    const p = key.split('-').map(Number);
+    return key + ' (' + WEEK[dowOf(p[0], p[1], p[2])] + ')';
+  }
+
+  const now = kstNow();
+  const today = {y: now.y, m: now.m, d: now.d};
+  const todayKey = dateKey(today.y, today.m, today.d);
+  const tomorrow = addDays(today, 1);
+  const tomorrowKey = dateKey(tomorrow.y, tomorrow.m, tomorrow.d);
+  const nowMin = now.hh * 60 + now.mm;
+  const todayClosed = nowMin >= TODAY_CUTOFF;
+
+  /* 첫 선택 날짜: 오늘 접수 가능하면 오늘, 마감했으면 내일 */
+  const defaultDate = todayClosed ? tomorrow : today;
+  const state = {
+    viewY: defaultDate.y,
+    viewM: defaultDate.m,
+    selectedDate: dateKey(defaultDate.y, defaultDate.m, defaultDate.d),
+    selectedTime: ''
+  };
+
+  function dateClosedForView(k){ return k < todayKey || (k === todayKey && todayClosed); }
+  function slotAvailable(k, slotMin){
+    if (!k || dateClosedForView(k)) return false;
+    if (k === todayKey) return slotMin > nowMin;   /* 오늘은 이미 지난 30분 슬롯 비활성 */
+    return true;
+  }
+
+  function syncHidden(){
+    fDate.value = state.selectedDate ? formatDateLabel(state.selectedDate) : '';
+    fTime.value = state.selectedTime || '';
+  }
+
+  function renderMonth(){
+    dateStrip.innerHTML = '';
+    monthText.textContent = state.viewY + '년 ' + state.viewM + '월';
+    datePrev.disabled = (state.viewY === today.y && state.viewM === today.m);
+    const isCurrentMonth = (state.viewY === today.y && state.viewM === today.m);
+    const startDay = isCurrentMonth ? today.d : 1;
+    const lastDay = daysInMonth(state.viewY, state.viewM);
+    for (let day = startDay; day <= lastDay; day++){
+      const key = dateKey(state.viewY, state.viewM, day);
+      const dow = dowOf(state.viewY, state.viewM, day);
+      const isToday = key === todayKey;
+      const isTomorrow = key === tomorrowKey;
+      const closed = dateClosedForView(key);
+      const top = isToday ? '오늘' : (isTomorrow ? '내일' : WEEK[dow]);
+      const bottom = (isToday && todayClosed) ? '마감' : String(day);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bk-date-chip' + (key === state.selectedDate ? ' is-selected' : '');
+      btn.dataset.date = key;
+      btn.disabled = closed;
+      btn.setAttribute('aria-pressed', key === state.selectedDate ? 'true' : 'false');
+      btn.setAttribute('aria-label',
+        state.viewY + '년 ' + state.viewM + '월 ' + day + '일 ' + WEEK[dow] + '요일' + (closed ? ' (마감)' : ''));
+      const dowCls = 'dc-dow' + ((!isToday && !isTomorrow) ? (dow === 0 ? ' is-sun' : (dow === 6 ? ' is-sat' : '')) : '');
+      btn.innerHTML = '<span class="' + dowCls + '">' + top + '</span><span class="dc-day' + (bottom === '마감' ? ' is-word' : '') + '">' + bottom + '</span>';
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        if (state.selectedDate !== key){
+          state.selectedDate = key;
+          state.selectedTime = '';   /* 날짜를 바꾸면 시간 선택 초기화 */
+        }
+        syncHidden();
+        renderMonth();
+        renderTimes();
+      });
+      dateStrip.appendChild(btn);
+    }
+    if (closedNote) closedNote.hidden = !todayClosed;
+    dateStrip.scrollLeft = 0;
+  }
+
+  function renderTimes(){
+    if (state.selectedTime){
+      const sel = SLOTS.find(s => s.label === state.selectedTime);
+      if (!sel || !slotAvailable(state.selectedDate, sel.min)){
+        state.selectedTime = '';
+        syncHidden();
+      }
+    }
+    timeGrid.innerHTML = '';
+    let pastCount = 0, availCount = 0;
+    SLOTS.forEach(s => {
+      const ok = slotAvailable(state.selectedDate, s.min);
+      if (ok) availCount++; else pastCount++;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bk-time-slot' + (state.selectedTime === s.label ? ' is-selected' : '');
+      btn.dataset.time = s.label;
+      btn.textContent = s.label;
+      btn.disabled = !ok;
+      if (!ok) btn.setAttribute('aria-label', s.label + ' (지난 시간)');
+      btn.setAttribute('aria-pressed', state.selectedTime === s.label ? 'true' : 'false');
+      if (ok) btn.addEventListener('click', () => {
+        state.selectedTime = (state.selectedTime === s.label) ? '' : s.label;
+        syncHidden();
+        renderTimes();
+      });
+      timeGrid.appendChild(btn);
+    });
+    if (timeHint){
+      if (!state.selectedDate){
+        timeHint.textContent = '방문 날짜를 먼저 선택해 주세요.';
+        timeHint.hidden = false;
+      } else if (state.selectedDate === todayKey && !todayClosed && pastCount > 0){
+        timeHint.textContent = '이미 지난 시간대는 선택할 수 없습니다. 남은 시간대를 골라 주세요.';
+        timeHint.hidden = false;
+      } else {
+        timeHint.textContent = '';
+        timeHint.hidden = true;
+      }
+    }
+  }
+
+  function syncTypeChips(){
+    typeChips.querySelectorAll('.bk-type-chip').forEach(b => {
+      const on = b.dataset.value === fType.value;
+      b.classList.toggle('is-selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function renderTypeChips(){
+    typeChips.innerHTML = '';
+    Array.from(fType.options).forEach(opt => {
+      if (!opt.value) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bk-type-chip' + (fType.value === opt.value ? ' is-selected' : '');
+      btn.dataset.value = opt.value;
+      btn.textContent = opt.textContent.trim();
+      btn.setAttribute('aria-pressed', fType.value === opt.value ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        fType.value = (fType.value === opt.value) ? '' : opt.value;
+        fType.dispatchEvent(new Event('change', {bubbles:true}));
+      });
+      typeChips.appendChild(btn);
+    });
+  }
+  fType.addEventListener('change', syncTypeChips);
+
+  datePrev.addEventListener('click', () => {
+    if (datePrev.disabled) return;
+    state.viewM -= 1;
+    if (state.viewM < 1){ state.viewM = 12; state.viewY -= 1; }
+    renderMonth();
+  });
+  dateNext.addEventListener('click', () => {
+    state.viewM += 1;
+    if (state.viewM > 12){ state.viewM = 1; state.viewY += 1; }
+    renderMonth();
+  });
+
+  syncHidden();
+  renderTypeChips();
+  renderMonth();
+  renderTimes();
+})();
+
+/* ── 방문예약 폼 검증 · 전송 ─────────────────────────────── */
+const form = document.getElementById('reserveForm');
+const agreeBox = document.getElementById('agreeBox');
+const fAgree = document.getElementById('fAgree');
+
+function setErr(el, on){ el.closest('.field').classList.toggle('err', on); }
+
+/* 전송 상태 표시 */
+const submitBtn = form.querySelector('.rs-submit');
+const statusEl = document.getElementById('formStatus');
+const SUBMIT_LABEL = '방문예약 신청하기';
+const SENDFAIL_MSG = '접수 전송에 실패했습니다. 잠시 후 다시 시도하시거나 1668-2927로 전화 주세요.';
+function setSending(on){
+  submitBtn.disabled = on;
+  submitBtn.textContent = on ? '접수 중…' : SUBMIT_LABEL;
+}
+function showStatus(msg, isErr){
+  statusEl.textContent = msg || '';
+  statusEl.classList.toggle('err', !!isErr);
+  if (msg && isErr) statusEl.style.display = 'block';
+  else statusEl.style.display = '';
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('fName');
+  const phone = document.getElementById('fPhone');
+  const digits = phone.value.replace(/[^0-9]/g, '');
+
+  setErr(name, name.value.trim().length < 2);
+  setErr(phone, digits.length < 9 || digits.length > 11);
+  const agreeBad = !fAgree.checked;
+  agreeBox.classList.toggle('err', agreeBad);
+
+  if (name.value.trim().length < 2 || digits.length < 9 || digits.length > 11 || agreeBad) {
+    const first = document.querySelector('.field.err input, .field.err select');
+    if (first) first.focus(); else fAgree.focus();
+    return;
+  }
+  showStatus('', false);
+
+  const type = document.getElementById('fType').value || '미선택';
+  const plan = document.getElementById('fPlan').value;
+  const date = document.getElementById('fDate').value;
+  const time = document.getElementById('fTime').value || '미선택';
+  const memo = document.getElementById('fMemo').value.trim();
+
+  const rows = [
+    ['성함', name.value.trim()],
+    ['연락처', phone.value.trim()],
+    ['관심 평형', type],
+    ['거주 · 구매 계획', plan || '미선택'],
+    ['방문 희망일', date || '미선택'],
+    ['희망 시간대', time]
+  ];
+  if (memo) rows.push(['문의 사항', memo]);
+
+  const dl = document.getElementById('doneSum');
+  dl.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${String(v).replace(/</g,'&lt;')}</dd></div>`).join('');
+
+  const bodyText = `[상동역 롯데캐슬 시그니처 방문예약]\n성함: ${name.value.trim()}\n연락처: ${phone.value.trim()}\n관심 평형: ${type}\n거주·구매 계획: ${plan || '미선택'}\n방문 희망일: ${date || '미선택'}\n희망 시간대: ${time}${memo ? `\n문의 사항: ${memo}` : ''}`;
+  document.getElementById('smsLink').href = 'sms:16682927?body=' + encodeURIComponent(bodyText);
+
+  /* 엔드포인트 미설정 시: 전송 없이 안내 모달만 표시 */
+  if (!FORM_ENDPOINT) {
+    openRsModal('done');
+    return;
+  }
+
+  /* 실제 접수 전송 */
+  setSending(true);
+  const ok = await sendReservation({
+    name: name.value.trim(),
+    phone: phone.value.trim(),
+    type: type,
+    plan: plan,
+    date: date || '미선택',
+    time: time,
+    memo: memo,
+    agree: true,
+    page: '상동역 롯데캐슬 시그니처 · VIP 홈페이지 방문예약',
+    submitted_at: new Date().toISOString()
+  });
+  setSending(false);
+  if (ok) openRsModal('done');
+  else showStatus(SENDFAIL_MSG, true);
+});
 </script>
 </body>
 </html>
